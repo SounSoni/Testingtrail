@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join with MetaMask</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #2d2d44);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }.container {
+  text-align: center;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+h1 {
+  margin-bottom: 20px;
+}
+
+button {
+  background: #f6851b;
+  border: none;
+  color: #fff;
+  padding: 15px 30px;
+  font-size: 18px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(246,133,27,0.8);
+}
+
+#status {
+  margin-top: 20px;
+  font-size: 14px;
+  word-break: break-all;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Join with MetaMask</h1>
+    <button id="joinBtn">Join</button>
+    <div id="status">Not connected</div>
+  </div>  <script>
+    const joinBtn = document.getElementById('joinBtn');
+    const statusDiv = document.getElementById('status');
+
+    joinBtn.onclick = async () => {
+      if (typeof window.ethereum === 'undefined') {
+        alert('MetaMask not detected! Please install MetaMask.');
+        window.open('https://metamask.io/download/', '_blank');
+        return;
+      }
+
+      try {
+        const accounts = await window.ethereum.request({
+          method: 'eth_requestAccounts'
+        });
+
+        const userAddress = accounts[0];
+        statusDiv.innerHTML = "✅ Joined Successfully<br>Wallet: " + userAddress;
+      } catch (error) {
+        console.error(error);
+        statusDiv.innerText = "❌ Connection rejected";
+      }
+    };
+  </script></body>
+</html>
