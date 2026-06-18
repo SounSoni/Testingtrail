@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PolyCoin Technical Whitepaper v1.0</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #cbd5e1;
+            font-family: system-ui, -apple-system, sans-serif;
+            line-height: 1.7;
+        }
+        .sidebar {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 100;
+            padding: 48px 0 0;
+            box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.1);
+            background-color: #0b0f19;
+        }
+        .sidebar .nav-link {
+            font-weight: 500;
+            color: #94a3b8;
+            padding: 0.5rem 1.5rem;
+        }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active {
+            color: #38bdf8;
+            background-color: rgba(56, 189, 248, 0.05);
+        }
+        .content-zone {
+            padding: 3rem;
+            max-width: 900px;
+        }
+        .paper-header {
+            border-bottom: 1px solid #334155;
+            padding-bottom: 2rem;
+            margin-bottom: 3rem;
+        }
+        h2, h3, h4 {
+            color: #f8fafc;
+            font-weight: 700;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        h2 {
+            border-bottom: 1px solid #1e293b;
+            padding-bottom: 0.5rem;
+        }
+        .table-custom {
+            background-color: #111827;
+            border: 1px solid #1f2937;
+            color: #cbd5e1;
+        }
+        .table-custom th {
+            background-color: #1f2937;
+            color: #f8fafc;
+        }
+        .equation-box {
+            background-color: #030712;
+            border-left: 4px solid #38bdf8;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: monospace;
+            color: #38bdf8;
+            font-size: 1.1rem;
+        }
+        code {
+            color: #f43f5e;
+            background-color: rgba(244, 63, 94, 0.1);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+        <nav class="col-md-3 col-lg-2 d-none d-md-block sidebar">
+            <div class="position-sticky pt-3">
+                <div class="px-4 mb-4">
+                    <h5 class="text-white fw-bold">PolyCoin Core</h5>
+                    <span class="badge bg-info text-dark">Mainnet Specs</span>
+                </div>
+                <ul class="nav flex-column">
+                    <li class="nav-item"><a class="nav-link" href="#abstract">1. Abstract</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#introduction">2. Introduction</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#architecture">3. Technical Architecture</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#ecosystem">4. Application Ecosystem</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tokenomics">5. Tokenomics & Market</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#roadmap">6. Future Roadmap</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#conclusion">7. Conclusion</a></li>
+                </ul>
+                <div class="px-4 mt-5">
+                    <a href="/" class="btn btn-sm btn-outline-secondary w-100">&larr; Return to Explorer</a>
+                </div>
+            </div>
+        </nav>
+
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+            <div class="content-zone mx-auto">
+                
+                <div class="paper-header text-center text-md-start">
+                    <span class="text-info text-uppercase fw-bold tracking-wider small">Technical Architecture Blueprint</span>
+                    <h1 class="display-5 fw-bold text-white mt-1">PolyCoin Whitepaper</h1>
+                    <p class="lead text-muted">A Decentralized, community-driven Layer-1 Ledger Network Engine</p>
+                    <div class="d-flex flex-wrap gap-4 text-muted small mt-4 justify-content-center justify-content-md-start">
+                        <div><strong>Version:</strong> 1.0 (Official Production)</div>
+                        <div><strong>Published:</strong> June 2026</div>
+                        <div><strong>Domain:</strong> <a href="https://polycoin-explorer.work.gd" class="text-info text-decoration-none">polycoin-explorer.work.gd</a></div>
+                    </div>
+                </div>
+
+                <section id="abstract">
+                    <h2>1. Abstract</h2>
+                    <p>PolyCoin is a decentralized, peer-to-peer alternative Layer-1 blockchain engineered to deliver highly secure, lightweight, and community-driven transactions. Grounded in a classic Proof-of-Work (PoW) consensus mechanism, PolyCoin bypasses centralized staking protocols and cloud validator structures in favor of egalitarian hardware minting. By integrating a natively designed utility dashboard ecosystem—comprising a public blockchain explorer, an optimized multi-threaded desktop mining application, and a lightweight mobile client architecture—PolyCoin lowers the barrier of entry for decentralized ledger participation.</p>
+                </section>
+
+                <section id="introduction">
+                    <h2>2. Introduction & Problem Statement</h2>
+                    <p>Modern blockchain architectures have increasingly prioritized transaction throughput at the absolute expense of network decentralization. The migration toward delegated Proof-of-Stake (PoS) models has concentrated ledger validation power within centralized cloud-hosted server grids and wealthy staking syndicates, excluding the average computer user.</p>
+                    <p>PolyCoin re-establishes the foundational ideals of blockchain technology: <strong>open access, clear data accountability, and verifiable hardware consensus</strong>. PolyCoin provides an open-source payment ledger that functions identically across individual laptops, standalone virtual machines, and specialized cloud environments.</p>
+                </section>
+
+                <section id="architecture">
+                    <h2>3. Technical Network Architecture</h2>
+                    <h3>3.1 Consensus Engine</h3>
+                    <p>PolyCoin utilizes an advanced <strong>Proof-of-Work (PoW)</strong> hashing algorithm layout. This model guarantees that block validation requires physical computing resources, preventing sybil attacks and securing the distributed ledger metrics against reverse attacks.</p>
+                    
+                    <h3>3.2 Block Metrics & Emissions Schedule</h3>
+                    <p>The PolyCoin economic model is designed with algorithmic scarcity and a deterministic block reward issuance loop:</p>
+                    
+                    <div class="table-responsive my-4">
+                        <table class="table table-custom align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Metric Profile Parameter</th>
+                                    <th>Target Mainnet Configuration Configuration</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Target Block Generation Interval</td><td><strong>150 Seconds (~2.5 Minutes)</strong></td></tr>
+                                <tr><td>Standard Block Payout Reward</td><td><span class="text-success fw-bold">50.00 POLY</span></td></tr>
+                                <tr><td>Maturity Lock Boundary Window</td><td><strong>100 Confirmations (101 Blocks Total)</strong></td></tr>
+                                <tr><td>Network Peer-To-Peer Connection Port</td><td><code>23333</code></td></tr>
+                                <tr><td>Network RPC Administrative Port</td><td><code>23332</code></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>3.3 The Coinbase Maturity Guard Rails</h3>
+                    <p>To maintain price stability and network security, block rewards generated by active miners do not enter the spendable pool immediately. All newly minted block rewards are programmatically subjected to a <strong>100-confirmation maturity lock window</strong>. During this period, the tokens are accurately tracked on the public ledger as an <code>Immature Balance</code> and cannot be moved, automated, or traded until the consensus layer verifies 100 subsequent blocks.</p>
+                </section>
+
+                <section id="ecosystem">
+                    <h2>4. The Native Application Ecosystem</h2>
+                    <p>PolyCoin does not exist merely as a headless terminal daemon; it ships alongside a highly unified suite of public-facing user application tools designed to interface directly with mainnet data routes.</p>
+                    
+                    <h3>4.1 Public Block Explorer</h3>
+                    <p>The public web node serves as the network's visible source of truth. It delivers live metrics including block speed height arrays, difficulty tracking, and raw input script processing. Notably, it contains an automated <strong>Maturity Countdown Timer Matrix</strong> that calculates down to the exact block when a miner's pending rewards will shift from an Immature Balance into a Spendable Balance.</p>
+                    
+                    <h3>4.2 Portable Universal Desktop Mining App</h3>
+                    <p>The official PolyCoin Mining Application (<code>PolyCoinMiner.AppImage</code>) bridges the gap between raw command-line tools and the end-user. Packaged inside a secure Electron framework, the application incorporates a native layout detailing live hashing velocity (KH/s), real-time wallet balance adjustments, and direct local node interaction pipelines.</p>
+                </section>
+
+                <section id="tokenomics">
+                    <h2>5. Economic Tokenomics & Market Strategy</h2>
+                    <h3>5.1 Trading Pair Foundation (The Litecoin Bridge)</h3>
+                    <p>To minimize network trading friction and lower entry barriers for public participants, PolyCoin establishes its primary market liquidity paired directly against <strong>Litecoin (LTC)</strong>. The <code>POLY/LTC</code> market framework allows micro-transactions to settle with virtually zero network dust limits, while ensuring exchange conversion calculations can fetch real-time USD fiat evaluations using a simple cross-rate multiplier calculation loop:</p>
+                    
+                    <div class="equation-box text-center my-4 shadow-sm">
+                        POLY Price (USD) = [POLY Market Price in LTC] × [Global LTC Price in USD]
+                    </div>
+                </section>
+
+                <section id="roadmap">
+                    <h2>6. Future Roadmap</h2>
+                    <ul class="list-group list-group-flush bg-transparent border-0">
+                        <li class="list-group-item bg-transparent text-slate border-secondary py-3">
+                            <span class="badge bg-primary me-2">Phase 1</span> Mainnet seed server deployment expansion and public beta release of the Universal AppImage platform miner.
+                        </li>
+                        <li class="list-group-item bg-transparent text-slate border-secondary py-3">
+                            <span class="badge bg-primary me-2">Phase 2</span> Launch of open-source public Stratum mining pool repositories (NOMP framework integration) and micro-exchange listings (e.g., Xeggex/NonKYC).
+                        </li>
+                        <li class="list-group-item bg-transparent text-slate border-secondary py-3">
+                            <span class="badge bg-primary me-2">Phase 3</span> Launch of the Flutter-based non-custodial mobile Android wallet app connected via optimized ElectrumX routing arrays.
+                        </li>
+                        <li class="list-group-item bg-transparent text-slate border-secondary py-3">
+                            <span class="badge bg-primary me-2">Phase 4</span> EVM-compatibility integration Layer hooks allowing smart-contract interactions via MetaMask wallets.
+                        </li>
+                    </ul>
+                </section>
+
+                <section id="conclusion" class="mb-5">
+                    <h2>7. Conclusion</h2>
+                    <p>PolyCoin represents a deliberate return to traditional, functional, user-oriented blockchain architecture. By pairing a robust Proof-of-Work blockchain with user-friendly web explorers, transparent tracking of mining states, and accessible desktop applications, PolyCoin empowers everyday hardware owners to regain sovereignty over their digital finance assets.</p>
+                </section>
+
+            </div>
+        </main>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
